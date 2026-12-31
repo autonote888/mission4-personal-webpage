@@ -1,0 +1,166 @@
+/* ===== Variabel warna (mode terang) ===== */
+:root {
+  --color-main: #0b6fa4; /* warna utama saya */
+  --color-on-main: #ffffff;
+  --color-background: #ffffff;
+  --color-surface: #f1f5f9;
+  --color-text: #1e293b;
+  --color-border: #cbd5e1;
+}
+
+/* TODO CSS-1: variabel warna untuk mode gelap.
+   Tulis ulang variabel di atas di dalam [data-theme="dark"] { ... } */
+
+
+/* ===== Dasar ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* supaya judul tidak tertutup header */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-main);
+}
+
+/* ===== Header dan menu (Flexbox) ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  margin-right: auto;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu-button,
+.theme-button {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Menu tersembunyi, lalu tampil saat JavaScript menambahkan class is-open */
+.menu {
+  display: none;
+  order: 1;
+  width: 100%;
+}
+
+.menu.is-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu a {
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 96px 20px;
+  text-align: center;
+  background: var(--color-surface);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 40px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button {
+  padding: 12px 24px;
+  color: var(--color-on-main);
+  text-decoration: none;
+  background: var(--color-main);
+  border: 2px solid var(--color-main);
+  border-radius: 8px;
+}
+
+.button-outline {
+  color: var(--color-main);
+  background: transparent;
+}
+
+/* ===== Bagian halaman ===== */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 64px 20px;
+}
+
+/* TODO CSS-2: tata letak kartu proyek dengan Grid */
+
+
+/* TODO CSS-3: class yang akan dipakai JavaScript.
+   Contoh: tombol ke atas saat tampil, header saat di-scroll,
+   bagian yang muncul saat di-scroll, dan pesan error form */
+
+
+/* TODO CSS-4: efek hover untuk tombol dan kartu */
+
+
+/* ===== Tombol ke atas (tersembunyi sampai CSS-3 dan JS-2) ===== */
+.top-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: none;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: var(--color-on-main);
+  background: var(--color-main);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ===== Footer ===== */
+.footer {
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--color-surface);
+}
+
+/* TODO CSS-5: layar tablet dan desktop.
+   @media (min-width: 768px)  { ... }  contoh: menu selalu tampil, tombol ☰ hilang
+   @media (min-width: 1024px) { ... } */
