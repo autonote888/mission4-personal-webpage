@@ -30,15 +30,15 @@ menu.addEventListener('click', (event) => {
 });
 
 
-// ===== BONUS: ganti bahasa Inggris / Indonesia =====
-// Terjemahannya ada di js/indonesian.js
+// ===== BONUS: ganti bahasa Indonesia / Korea =====
+// Terjemahannya ada di js/korean.js
 
 const languageButton = document.querySelector('#language-button');
 
-// State: 'en' atau 'id'. Disimpan di localStorage seperti tema
-let language = localStorage.getItem('language') === 'id' ? 'id' : 'en';
+// State: 'id' atau 'ko'. Disimpan di localStorage seperti tema
+let language = localStorage.getItem('language') === 'ko' ? 'ko' : 'id';
 
-// Simpan teks asli (Inggris) supaya bisa dikembalikan
+// Simpan teks asli (Indonesia) supaya bisa dikembalikan
 const originalTexts = new Map();
 document.querySelectorAll('[data-translate]').forEach((element) => {
   originalTexts.set(element, element.textContent);
@@ -53,9 +53,9 @@ const originalLabels = [];
   });
 });
 
-// Teks yang tidak ada di kamus dibiarkan dalam bahasa Inggris
+// Teks yang tidak ada di kamus dibiarkan dalam bahasa Indonesia
 function translate(text) {
-  return language === 'id' ? INDONESIAN[text] || text : text;
+  return language === 'ko' ? KOREAN[text] || text : text;
 }
 
 // Render: ganti semua teks, termasuk pesan form dan kartu proyek
@@ -69,10 +69,10 @@ function renderLanguage() {
   });
 
   // Tombol menampilkan bahasa tujuan
-  const isIndonesian = language === 'id';
-  languageButton.textContent = isIndonesian ? 'EN' : 'ID';
-  languageButton.lang = isIndonesian ? 'en' : 'id';
-  languageButton.setAttribute('aria-label', isIndonesian ? 'Switch to English' : 'Ganti ke bahasa Indonesia');
+  const isKorean = language === 'ko';
+  languageButton.textContent = isKorean ? 'ID' : 'KO';
+  languageButton.lang = isKorean ? 'id' : 'ko';
+  languageButton.setAttribute('aria-label', isKorean ? 'Ganti ke bahasa Indonesia' : '한국어로 변경');
 
   renderForm();
   renderProjects();
@@ -80,7 +80,7 @@ function renderLanguage() {
 
 // Event: tombol diklik -> state berubah dan disimpan -> layar diperbarui
 languageButton.addEventListener('click', () => {
-  language = language === 'id' ? 'en' : 'id';
+  language = language === 'ko' ? 'id' : 'ko';
   localStorage.setItem('language', language);
   renderLanguage();
 });
@@ -192,15 +192,15 @@ function checkForm() {
   const message = contactForm.elements.message.value.trim();
 
   if (name === '') {
-    errors.name = 'Please enter your name.';
+    errors.name = 'Nama wajib diisi.';
   }
   if (email === '') {
-    errors.email = 'Please enter your email.';
+    errors.email = 'Email wajib diisi.';
   } else if (!EMAIL_PATTERN.test(email)) {
-    errors.email = 'Please enter a valid email, for example name@example.com.';
+    errors.email = 'Masukkan email yang benar, contohnya nama@example.com.';
   }
   if (message === '') {
-    errors.message = 'Please enter a message.';
+    errors.message = 'Pesan wajib diisi.';
   }
   return errors;
 }
@@ -214,7 +214,7 @@ function renderForm() {
     field.setAttribute('aria-invalid', String(error !== ''));
   });
   formSuccess.textContent = isFormValid
-    ? translate('Success! All fields are correct. This is a practice form, so no email was sent.')
+    ? translate('Berhasil! Semua kolom sudah benar. Form ini hanya latihan, jadi tidak ada email yang dikirim.')
     : '';
 }
 
@@ -260,11 +260,11 @@ function createProjectCard(repo) {
   title.append(link);
 
   const description = document.createElement('p');
-  description.textContent = repo.description || translate('No description yet.');
+  description.textContent = repo.description || translate('Belum ada deskripsi.');
 
   const details = document.createElement('p');
   details.className = 'card-details';
-  details.textContent = `${repo.language || translate('Other')} · ★ ${repo.stargazers_count}`;
+  details.textContent = `${repo.language || translate('Lainnya')} · ★ ${repo.stargazers_count}`;
 
   card.append(title, description, details);
   return card;
@@ -276,20 +276,20 @@ function renderProjects() {
   projectGrid.replaceChildren();
 
   if (projectState === 'loading') {
-    projectStatus.textContent = translate('Loading projects...');
+    projectStatus.textContent = translate('Memuat proyek...');
   } else if (projectState === 'error') {
     const message = document.createElement('p');
-    message.textContent = translate('Cannot load projects.');
+    message.textContent = translate('Proyek tidak bisa dimuat.');
 
     const retryButton = document.createElement('button');
     retryButton.type = 'button';
     retryButton.className = 'button';
-    retryButton.textContent = translate('Try again');
+    retryButton.textContent = translate('Coba lagi');
     retryButton.addEventListener('click', loadProjects);
 
     projectStatus.append(message, retryButton);
   } else if (projectState === 'empty') {
-    projectStatus.textContent = translate('No projects to show.');
+    projectStatus.textContent = translate('Tidak ada proyek untuk ditampilkan.');
   } else {
     projectGrid.append(...projects.map(createProjectCard));
   }

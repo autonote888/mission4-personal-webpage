@@ -56,6 +56,11 @@ a {
   color: var(--color-main);
 }
 
+/* Kata bahasa Korea tidak dipotong di tengah saat pindah baris */
+:lang(ko) {
+  word-break: keep-all;
+}
+
 /* ===== Header dan menu (Flexbox) ===== */
 .header {
   position: sticky;
