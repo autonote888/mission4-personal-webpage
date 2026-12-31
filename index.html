@@ -23,7 +23,6 @@
       <a href="#contact">Contact</a>
     </nav>
 
-    <!-- Tombol ini baru berfungsi setelah JS-1 dikerjakan -->
     <button class="theme-button" id="theme-button" type="button" aria-label="Dark mode">🌙</button>
   </header>
 
@@ -93,20 +92,24 @@
     <!-- HTML-4: isi "for" pada <label> sama dengan "id" pada kotak isiannya -->
     <section class="section" id="contact">
       <h2>Contact</h2>
-      <form class="contact-form" id="contact-form">
+      <form class="contact-form" id="contact-form" novalidate>
         <div class="field">
           <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
         </div>
         <div class="field">
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
         </div>
         <div class="field">
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
+          <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+          <p class="field-error" id="message-error"></p>
         </div>
         <button class="button" type="submit">Send message</button>
+        <p class="form-success" id="form-success" role="status"></p>
       </form>
     </section>
   </main>
@@ -116,7 +119,6 @@
     <p><a href="https://github.com/autonote888">GitHub</a></p>
   </footer>
 
-  <!-- Tombol ini baru muncul setelah CSS-3 dan JS-2 dikerjakan -->
   <button class="top-button" id="top-button" type="button" aria-label="Go to top">↑</button>
 
 </body>
