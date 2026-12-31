@@ -13,8 +13,8 @@ const KOREAN = {
 
   // Hero
   // Bentuk formal sopan. Akhiran 씨 atau 님 tidak dipakai untuk nama sendiri
-  'Halo, saya': '안녕하십니까, 저는',
-  'Yusuf Hambali': '유수프 함발리입니다',
+  'Halo, saya': '안녕하십니까',
+  'Yusuf Hambali': '저는 유수프 함발리입니다',
   'Berharap mendapat kesempatan untuk bekerja, belajar, dan berkontribusi di Korea Selatan.':
     '한국에서 일하고 배우며 기여할 수 있는 기회가 주어지기를 바랍니다.',
   'Lihat proyek saya': '프로젝트 보기',
