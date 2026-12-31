@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Halaman perkenalan Yusuf Hambali">
+  <meta name="description" content="Yusuf Hambali: programmer and network engineer from Indonesia.">
   <title>Yusuf Hambali</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
@@ -14,9 +14,9 @@
     <a class="logo" href="#hero">Yusuf Hambali</a>
 
     <button class="menu-button" id="menu-button" type="button"
-            aria-label="Buka atau tutup menu" aria-expanded="false" aria-controls="menu">☰</button>
+            aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
 
-    <nav class="menu" id="menu" aria-label="Menu utama">
+    <nav class="menu" id="menu" aria-label="Main menu">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
@@ -24,40 +24,90 @@
     </nav>
 
     <!-- Tombol ini baru berfungsi setelah JS-1 dikerjakan -->
-    <button class="theme-button" id="theme-button" type="button" aria-label="Ganti mode gelap">🌙</button>
+    <button class="theme-button" id="theme-button" type="button" aria-label="Dark mode">🌙</button>
   </header>
 
   <main>
     <section class="hero" id="hero">
-      <p>Halo, saya</p>
+      <p>Hello, I'm</p>
       <h1>Yusuf Hambali</h1>
-      <p>Saya berharap mendapat kesempatan untuk bekerja, belajar, dan berkontribusi di Korea Selatan.</p>
+      <p>Hoping to be given the opportunity to work, learn, and contribute in South Korea.</p>
       <div class="hero-buttons">
-        <a class="button" href="#projects">Lihat Proyek</a>
-        <a class="button button-outline" href="#contact">Hubungi Saya</a>
+        <a class="button" href="#projects">See my projects</a>
+        <a class="button button-outline" href="#contact">Contact me</a>
       </div>
     </section>
 
+    <!-- HTML-1 -->
     <section class="section" id="about">
       <h2>About</h2>
-      <!-- TODO HTML-1: gambar profil (alt wajib diisi) dan minimal 3 kalimat tentang diri saya.
-           Gambar sementara: images/profile.svg -->
+      <div class="about-content">
+        <img class="about-photo" src="images/profile.jpg" width="240" height="335"
+             alt="Portrait of Yusuf Hambali in a dark suit and tie">
+        <div class="about-text">
+          <p>I work in the financial control division at the Finance Center of the Indonesian National Police, where I build and maintain web, mobile and infrastructure systems.</p>
+          <p>I am interested in offline AI, and I am researching Retrieval Augmented Generation (RAG) and Large Language Models (LLM) for private networks.</p>
+          <p>My goal is to work, learn and contribute in South Korea.</p>
+        </div>
+      </div>
     </section>
 
+    <!-- HTML-2 -->
     <section class="section" id="skills">
       <h2>Skills</h2>
-      <!-- TODO HTML-2: minimal 4 keterampilan, pakai <ul> dan <li> -->
+      <ul class="skill-list">
+        <li class="card">
+          <h3>Web &amp; Mobile Development</h3>
+          <p>Complete applications, from workflow design to deployment.</p>
+        </li>
+        <li class="card">
+          <h3>Networking &amp; Routing</h3>
+          <p>Cisco and MikroTik routing, VPN tuning and local networks.</p>
+        </li>
+        <li class="card">
+          <h3>Database &amp; System Design</h3>
+          <p>Relational databases, PDF reports and digital signatures.</p>
+        </li>
+        <li class="card">
+          <h3>NAS &amp; CCTV Infrastructure</h3>
+          <p>Shared storage, camera systems and link monitoring.</p>
+        </li>
+        <li class="card">
+          <h3>Offline AI, RAG &amp; LLM</h3>
+          <p>Private AI assistants that run inside an internal network.</p>
+        </li>
+        <li class="card">
+          <h3>Photo &amp; Videography</h3>
+          <p>Shooting, editing and publishing media.</p>
+        </li>
+      </ul>
     </section>
 
+    <!-- HTML-3: kartunya nanti diisi oleh JavaScript (JS-5) -->
     <section class="section" id="projects">
-      <!-- TODO HTML-3: judul <h2> dan area kartu yang kosong.
-           Kartunya nanti diisi oleh JavaScript (JS-5). -->
+      <h2>Projects</h2>
+      <div id="project-status" role="status"></div>
+      <div class="project-grid" id="project-grid"></div>
     </section>
 
+    <!-- HTML-4: isi "for" pada <label> sama dengan "id" pada kotak isiannya -->
     <section class="section" id="contact">
       <h2>Contact</h2>
-      <!-- TODO HTML-4: form nama, email, dan pesan.
-           Isi "for" pada <label> harus sama dengan "id" pada <input>. -->
+      <form class="contact-form" id="contact-form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button class="button" type="submit">Send message</button>
+      </form>
     </section>
   </main>
 
@@ -67,7 +117,7 @@
   </footer>
 
   <!-- Tombol ini baru muncul setelah CSS-3 dan JS-2 dikerjakan -->
-  <button class="top-button" id="top-button" type="button" aria-label="Kembali ke atas">↑</button>
+  <button class="top-button" id="top-button" type="button" aria-label="Go to top">↑</button>
 
 </body>
 </html>
