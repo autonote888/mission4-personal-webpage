@@ -35,8 +35,9 @@ menu.addEventListener('click', (event) => {
 
 const languageButton = document.querySelector('#language-button');
 
-// State: 'id' atau 'ko'. Disimpan di localStorage seperti tema
-let language = localStorage.getItem('language') === 'ko' ? 'ko' : 'id';
+// State: 'ko' atau 'id'. Disimpan di localStorage seperti tema.
+// Pengunjung baru melihat bahasa Korea dulu
+let language = localStorage.getItem('language') === 'id' ? 'id' : 'ko';
 
 // Simpan teks asli (Indonesia) supaya bisa dikembalikan
 const originalTexts = new Map();
