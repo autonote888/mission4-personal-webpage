@@ -1,7 +1,7 @@
 [
   {
     "name": "sample-quiz-game",
-    "description": "Contoh: permainan kuis sederhana",
+    "description": "Sample: a simple quiz game",
     "html_url": "https://github.com/autonote888",
     "language": "Python",
     "stargazers_count": 2,
@@ -9,7 +9,7 @@
   },
   {
     "name": "sample-web-page",
-    "description": "Contoh: halaman web perkenalan",
+    "description": "Sample: an introduction page",
     "html_url": "https://github.com/autonote888",
     "language": "HTML",
     "stargazers_count": 1,
@@ -25,7 +25,7 @@
   },
   {
     "name": "forked-project",
-    "description": "Hasil fork, tidak boleh tampil di halaman",
+    "description": "A fork that must not appear on the page",
     "html_url": "https://github.com/autonote888",
     "language": "JavaScript",
     "stargazers_count": 0,

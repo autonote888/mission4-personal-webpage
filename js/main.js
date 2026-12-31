@@ -178,11 +178,86 @@ contactForm.addEventListener('submit', (event) => {
 });
 
 
-// ===== TODO JS-5: GitHub API =====
-// 4 state: loading, success, error, empty
-// Repository hasil fork (fork: true) tidak ditampilkan
+// ===== JS-5: GitHub API =====
+
 const GITHUB_ID = 'autonote888';
-const USE_SAMPLE_DATA = true; // ubah ke false untuk memakai repository asli
+const USE_SAMPLE_DATA = false; // true: data latihan, false: repository asli
 const REPOS_URL = USE_SAMPLE_DATA
   ? 'data/sample-repos.json'
-  : `https://api.github.com/users/${GITHUB_ID}/repos?sort=updated`;
+  : `https://api.github.com/users/${GITHUB_ID}/repos?sort=updated&per_page=100`;
+
+const projectStatus = document.querySelector('#project-status');
+const projectGrid = document.querySelector('#project-grid');
+
+// State: salah satu dari 'loading', 'success', 'error', 'empty', dan daftar repository
+let projectState = 'loading';
+let projects = [];
+
+// Membuat satu kartu. Pakai textContent supaya teks dari luar tidak dibaca sebagai HTML
+function createProjectCard(repo) {
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const title = document.createElement('h3');
+  const link = document.createElement('a');
+  link.href = repo.html_url;
+  link.textContent = repo.name;
+  title.append(link);
+
+  const description = document.createElement('p');
+  description.textContent = repo.description || 'No description yet.';
+
+  const details = document.createElement('p');
+  details.className = 'card-details';
+  details.textContent = `${repo.language || 'Other'} · ★ ${repo.stargazers_count}`;
+
+  card.append(title, description, details);
+  return card;
+}
+
+// Render: setiap state punya tampilannya sendiri
+function renderProjects() {
+  projectStatus.replaceChildren();
+  projectGrid.replaceChildren();
+
+  if (projectState === 'loading') {
+    projectStatus.textContent = 'Loading projects...';
+  } else if (projectState === 'error') {
+    const message = document.createElement('p');
+    message.textContent = 'Cannot load projects.';
+
+    const retryButton = document.createElement('button');
+    retryButton.type = 'button';
+    retryButton.className = 'button';
+    retryButton.textContent = 'Try again';
+    retryButton.addEventListener('click', loadProjects);
+
+    projectStatus.append(message, retryButton);
+  } else if (projectState === 'empty') {
+    projectStatus.textContent = 'No projects to show.';
+  } else {
+    projectGrid.append(...projects.map(createProjectCard));
+  }
+}
+
+// Event: halaman dibuka atau tombol "Try again" diklik -> state berubah -> layar diperbarui
+async function loadProjects() {
+  projectState = 'loading';
+  renderProjects();
+
+  try {
+    const response = await fetch(REPOS_URL);
+    if (!response.ok) { // fetch tidak otomatis gagal pada status 404 atau 403
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const repos = await response.json();
+    projects = repos.filter((repo) => !repo.fork); // hasil fork tidak ditampilkan
+    projectState = projects.length === 0 ? 'empty' : 'success';
+  } catch (error) {
+    console.error('Cannot load projects:', error);
+    projectState = 'error';
+  }
+  renderProjects();
+}
+
+loadProjects();

@@ -201,6 +201,11 @@ a {
   margin: 0;
 }
 
+.card .card-details {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
 /* ===== Form ===== */
 .contact-form {
   max-width: 600px;
