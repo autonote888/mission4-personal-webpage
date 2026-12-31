@@ -78,6 +78,7 @@ a {
 }
 
 .menu-button,
+.language-button,
 .theme-button {
   width: 44px;
   height: 44px;
@@ -87,6 +88,11 @@ a {
   border: 1px solid var(--color-border);
   border-radius: 8px;
   cursor: pointer;
+}
+
+.language-button {
+  font-size: 14px;
+  font-weight: bold;
 }
 
 /* Menu tersembunyi, lalu tampil saat JavaScript menambahkan class is-open */

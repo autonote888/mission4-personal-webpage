@@ -30,6 +30,61 @@ menu.addEventListener('click', (event) => {
 });
 
 
+// ===== BONUS: ganti bahasa Inggris / Indonesia =====
+// Terjemahannya ada di js/indonesian.js
+
+const languageButton = document.querySelector('#language-button');
+
+// State: 'en' atau 'id'. Disimpan di localStorage seperti tema
+let language = localStorage.getItem('language') === 'id' ? 'id' : 'en';
+
+// Simpan teks asli (Inggris) supaya bisa dikembalikan
+const originalTexts = new Map();
+document.querySelectorAll('[data-translate]').forEach((element) => {
+  originalTexts.set(element, element.textContent);
+});
+
+const originalLabels = [];
+['aria-label', 'alt'].forEach((attribute) => {
+  document.querySelectorAll(`[${attribute}]`).forEach((element) => {
+    if (element !== languageButton) {
+      originalLabels.push({ element, attribute, text: element.getAttribute(attribute) });
+    }
+  });
+});
+
+// Teks yang tidak ada di kamus dibiarkan dalam bahasa Inggris
+function translate(text) {
+  return language === 'id' ? INDONESIAN[text] || text : text;
+}
+
+// Render: ganti semua teks, termasuk pesan form dan kartu proyek
+function renderLanguage() {
+  document.documentElement.lang = language;
+  originalTexts.forEach((text, element) => {
+    element.textContent = translate(text);
+  });
+  originalLabels.forEach(({ element, attribute, text }) => {
+    element.setAttribute(attribute, translate(text));
+  });
+
+  // Tombol menampilkan bahasa tujuan
+  const isIndonesian = language === 'id';
+  languageButton.textContent = isIndonesian ? 'EN' : 'ID';
+  languageButton.lang = isIndonesian ? 'en' : 'id';
+  languageButton.setAttribute('aria-label', isIndonesian ? 'Switch to English' : 'Ganti ke bahasa Indonesia');
+
+  renderForm();
+  renderProjects();
+}
+
+// Event: tombol diklik -> state berubah dan disimpan -> layar diperbarui
+languageButton.addEventListener('click', () => {
+  language = language === 'id' ? 'en' : 'id';
+  localStorage.setItem('language', language);
+  renderLanguage();
+});
+
 // ===== JS-1: mode gelap =====
 
 const themeButton = document.querySelector('#theme-button');
@@ -153,13 +208,13 @@ function checkForm() {
 // Render: error tampil di bawah kolomnya masing-masing
 function renderForm() {
   formFields.forEach((field) => {
-    const error = formErrors[field.id] || '';
+    const error = translate(formErrors[field.id] || '');
     document.querySelector(`#${field.id}-error`).textContent = error;
     field.classList.toggle('has-error', error !== '');
     field.setAttribute('aria-invalid', String(error !== ''));
   });
   formSuccess.textContent = isFormValid
-    ? 'Success! All fields are correct. This is a practice form, so no email was sent.'
+    ? translate('Success! All fields are correct. This is a practice form, so no email was sent.')
     : '';
 }
 
@@ -205,11 +260,11 @@ function createProjectCard(repo) {
   title.append(link);
 
   const description = document.createElement('p');
-  description.textContent = repo.description || 'No description yet.';
+  description.textContent = repo.description || translate('No description yet.');
 
   const details = document.createElement('p');
   details.className = 'card-details';
-  details.textContent = `${repo.language || 'Other'} · ★ ${repo.stargazers_count}`;
+  details.textContent = `${repo.language || translate('Other')} · ★ ${repo.stargazers_count}`;
 
   card.append(title, description, details);
   return card;
@@ -221,20 +276,20 @@ function renderProjects() {
   projectGrid.replaceChildren();
 
   if (projectState === 'loading') {
-    projectStatus.textContent = 'Loading projects...';
+    projectStatus.textContent = translate('Loading projects...');
   } else if (projectState === 'error') {
     const message = document.createElement('p');
-    message.textContent = 'Cannot load projects.';
+    message.textContent = translate('Cannot load projects.');
 
     const retryButton = document.createElement('button');
     retryButton.type = 'button';
     retryButton.className = 'button';
-    retryButton.textContent = 'Try again';
+    retryButton.textContent = translate('Try again');
     retryButton.addEventListener('click', loadProjects);
 
     projectStatus.append(message, retryButton);
   } else if (projectState === 'empty') {
-    projectStatus.textContent = 'No projects to show.';
+    projectStatus.textContent = translate('No projects to show.');
   } else {
     projectGrid.append(...projects.map(createProjectCard));
   }
@@ -260,4 +315,5 @@ async function loadProjects() {
   renderProjects();
 }
 
+renderLanguage(); // pasang bahasa yang tersimpan saat halaman dibuka
 loadProjects();

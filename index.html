@@ -6,6 +6,7 @@
   <meta name="description" content="Yusuf Hambali: programmer and network engineer from Indonesia.">
   <title>Yusuf Hambali</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/indonesian.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -17,98 +18,99 @@
             aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
 
     <nav class="menu" id="menu" aria-label="Main menu">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-translate>About</a>
+      <a href="#skills" data-translate>Skills</a>
+      <a href="#projects" data-translate>Projects</a>
+      <a href="#contact" data-translate>Contact</a>
     </nav>
 
+    <button class="language-button" id="language-button" type="button" lang="id" aria-label="Ganti ke bahasa Indonesia">ID</button>
     <button class="theme-button" id="theme-button" type="button" aria-label="Dark mode">🌙</button>
   </header>
 
   <main>
     <section class="hero" id="hero">
-      <p>Hello, I'm</p>
+      <p data-translate>Hello, I'm</p>
       <h1>Yusuf Hambali</h1>
-      <p>Hoping to be given the opportunity to work, learn, and contribute in South Korea.</p>
+      <p data-translate>Hoping to be given the opportunity to work, learn, and contribute in South Korea.</p>
       <div class="hero-buttons">
-        <a class="button" href="#projects">See my projects</a>
-        <a class="button button-outline" href="#contact">Contact me</a>
+        <a class="button" href="#projects" data-translate>See my projects</a>
+        <a class="button button-outline" href="#contact" data-translate>Contact me</a>
       </div>
     </section>
 
     <!-- HTML-1 -->
     <section class="section" id="about">
-      <h2>About</h2>
+      <h2 data-translate>About</h2>
       <div class="about-content">
         <img class="about-photo" src="images/profile.jpg" width="240" height="335"
              alt="Portrait of Yusuf Hambali in a dark suit and tie">
         <div class="about-text">
-          <p>I work in the financial control division at the Finance Center of the Indonesian National Police, where I build and maintain web, mobile and infrastructure systems.</p>
-          <p>I am interested in offline AI, and I am researching Retrieval Augmented Generation (RAG) and Large Language Models (LLM) for private networks.</p>
-          <p>My goal is to work, learn and contribute in South Korea.</p>
+          <p data-translate>I work in the financial control division at the Finance Center of the Indonesian National Police, where I build and maintain web, mobile and infrastructure systems.</p>
+          <p data-translate>I am interested in offline AI, and I am researching Retrieval Augmented Generation (RAG) and Large Language Models (LLM) for private networks.</p>
+          <p data-translate>My goal is to work, learn and contribute in South Korea.</p>
         </div>
       </div>
     </section>
 
     <!-- HTML-2 -->
     <section class="section" id="skills">
-      <h2>Skills</h2>
+      <h2 data-translate>Skills</h2>
       <ul class="skill-list">
         <li class="card">
-          <h3>Web &amp; Mobile Development</h3>
-          <p>Complete applications, from workflow design to deployment.</p>
+          <h3 data-translate>Web &amp; Mobile Development</h3>
+          <p data-translate>Complete applications, from workflow design to deployment.</p>
         </li>
         <li class="card">
-          <h3>Networking &amp; Routing</h3>
-          <p>Cisco and MikroTik routing, VPN tuning and local networks.</p>
+          <h3 data-translate>Networking &amp; Routing</h3>
+          <p data-translate>Cisco and MikroTik routing, VPN tuning and local networks.</p>
         </li>
         <li class="card">
-          <h3>Database &amp; System Design</h3>
-          <p>Relational databases, PDF reports and digital signatures.</p>
+          <h3 data-translate>Database &amp; System Design</h3>
+          <p data-translate>Relational databases, PDF reports and digital signatures.</p>
         </li>
         <li class="card">
-          <h3>NAS &amp; CCTV Infrastructure</h3>
-          <p>Shared storage, camera systems and link monitoring.</p>
+          <h3 data-translate>NAS &amp; CCTV Infrastructure</h3>
+          <p data-translate>Shared storage, camera systems and link monitoring.</p>
         </li>
         <li class="card">
-          <h3>Offline AI, RAG &amp; LLM</h3>
-          <p>Private AI assistants that run inside an internal network.</p>
+          <h3 data-translate>Offline AI, RAG &amp; LLM</h3>
+          <p data-translate>Private AI assistants that run inside an internal network.</p>
         </li>
         <li class="card">
-          <h3>Photo &amp; Videography</h3>
-          <p>Shooting, editing and publishing media.</p>
+          <h3 data-translate>Photo &amp; Videography</h3>
+          <p data-translate>Shooting, editing and publishing media.</p>
         </li>
       </ul>
     </section>
 
     <!-- HTML-3: kartunya nanti diisi oleh JavaScript (JS-5) -->
     <section class="section" id="projects">
-      <h2>Projects</h2>
+      <h2 data-translate>Projects</h2>
       <div id="project-status" role="status"></div>
       <div class="project-grid" id="project-grid"></div>
     </section>
 
     <!-- HTML-4: isi "for" pada <label> sama dengan "id" pada kotak isiannya -->
     <section class="section" id="contact">
-      <h2>Contact</h2>
+      <h2 data-translate>Contact</h2>
       <form class="contact-form" id="contact-form" novalidate>
         <div class="field">
-          <label for="name">Name</label>
+          <label for="name" data-translate>Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
           <p class="field-error" id="name-error"></p>
         </div>
         <div class="field">
-          <label for="email">Email</label>
+          <label for="email" data-translate>Email</label>
           <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
           <p class="field-error" id="email-error"></p>
         </div>
         <div class="field">
-          <label for="message">Message</label>
+          <label for="message" data-translate>Message</label>
           <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
           <p class="field-error" id="message-error"></p>
         </div>
-        <button class="button" type="submit">Send message</button>
+        <button class="button" type="submit" data-translate>Send message</button>
         <p class="form-success" id="form-success" role="status"></p>
       </form>
     </section>

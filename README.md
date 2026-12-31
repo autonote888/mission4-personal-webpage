@@ -8,6 +8,7 @@ A web page that introduces me. It uses only HTML, CSS and JavaScript, with no li
 
 - 6 sections: Hero, About, Skills, Projects, Contact and Footer
 - Dark mode that stays the same after a reload
+- Button to switch between English and Indonesian
 - Layouts for mobile, tablet (768px) and desktop (1024px)
 - Header color change, "go to top" button and scroll animation
 - Contact form that checks empty fields and the email format (practice only, it does not send email)
@@ -34,6 +35,7 @@ A web page that introduces me. It uses only HTML, CSS and JavaScript, with no li
 | `index.html` | Structure and text of the page |
 | `css/style.css` | Colors, layout and responsive design |
 | `js/main.js` | Menu, dark mode, scroll effects, form check and GitHub API |
+| `js/indonesian.js` | Indonesian translations |
 | `data/sample-repos.json` | Sample repositories for practice |
 | `images/` | Profile photo and screenshots |
 
