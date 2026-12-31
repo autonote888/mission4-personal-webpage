@@ -45,4 +45,8 @@ To practice without the GitHub API, set `USE_SAMPLE_DATA` to `true` in `js/main.
 
 ## How dark mode works
 
-TODO: write my own explanation (event, state, screen update).
+1. **Event:** When I click the 🌙 button, the page changes to dark mode.
+2. **State:** The `theme` data changes from `light` to `dark`.
+3. The data is saved in `localStorage`, so the browser remembers my choice.
+4. **Screen update:** `renderTheme()` sets `data-theme="dark"`, and then CSS changes the colors of each part of the screen.
+5. When I reload the page, it stays dark, because JavaScript reads the data from `localStorage` again.
